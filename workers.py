@@ -10,3 +10,7 @@ def retry_failed_charges(queue: list[dict]) -> list[dict]:
 
 def reprice(subtotals: list[float]) -> list[float]:
     return [core.calculate_total(s) for s in subtotals]
+
+def flush_metrics(orders) -> float:
+    import metrics
+    return metrics.average_order(orders)
